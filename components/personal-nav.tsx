@@ -4,6 +4,7 @@ import { BookOpen, House, Link2 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { formatLisbonTime } from "@/lib/utils";
 
 const items = [
   { href: "/", label: "Home", icon: House },
@@ -15,19 +16,7 @@ function LocalTime() {
   const [time, setTime] = useState("");
 
   useEffect(() => {
-    const format = new Intl.DateTimeFormat("en", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23",
-      timeZone: "Europe/Lisbon", // same zone as Porto
-      timeZoneName: "shortOffset", // "GMT" or "GMT+0" in winter (varies by engine), "GMT+1" in summer
-    });
-    const update = () => {
-      const parts = format.formatToParts(new Date());
-      const part = (type: string) => parts.find((p) => p.type === type)?.value;
-      const zone = part("timeZoneName") === "GMT+1" ? "WEST" : "WET";
-      setTime(`${part("hour")}:${part("minute")} ${zone}`);
-    };
+    const update = () => setTime(formatLisbonTime(new Date()));
     update();
     const id = window.setInterval(update, 30_000);
     return () => window.clearInterval(id);
@@ -49,7 +38,7 @@ export function PersonalNav() {
 
   // Phones: equal gaps between the three groups. From sm up: links truly centred.
   return (
-    <nav className="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 px-4 text-[15px] sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4 md:px-6">
+    <nav className="relative z-20 flex h-16 items-center justify-between gap-2 px-4 text-[15px] sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-4 md:px-6">
       <Link
         href="/"
         className="-ml-2 justify-self-start p-2 text-[color:var(--page-fg)] transition-opacity hover:opacity-75"
