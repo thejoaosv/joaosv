@@ -58,7 +58,7 @@ export const metadata: Metadata = { title: "Links" };
 
 const mainLinks = [
   { label: "Email", note: "hey@joaosv.com", href: "mailto:hey@joaosv.com", icon: Mail },
-  { label: "Zule", note: "Company behind my projects", href: "https://zulelabs.com", icon: Building2 },
+  { label: "Zule", note: "Infra behind my projects", href: "https://zulelabs.com", icon: Building2 },
   { label: "GitHub", note: "Code and experiments", href: "https://github.com/thejoaosv", icon: Github },
   { label: "Blog", note: "Notes from building", href: "/blog", icon: BookOpen },
   { label: "Gallery", note: "Photos I've taken", href: "https://joaovasconcelos.com", icon: Camera },
