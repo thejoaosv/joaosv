@@ -10,7 +10,7 @@ export default function PrinterPage() {
   return (
     <main className="page md:max-w-[1040px]">
       <h1 className="title">3D printer</h1>
-      <p className="lede max-w-[36rem]">A live look at whatever is printing right now. The camera turns on by itself when a print starts.</p>
+      <p className="lede max-w-[36rem]">A live look at whatever is printing right now.</p>
       <PrinterLive />
     </main>
   );

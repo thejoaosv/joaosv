@@ -25,13 +25,6 @@ const STATE_LABEL: Record<PrinterState, string> = {
   OFFLINE: "Switched off",
 };
 
-const LAST_STATE: Partial<Record<PrinterState, string>> = {
-  FINISH: "The last print finished.",
-  FAILED: "The last print stopped.",
-  IDLE: "The printer is idle.",
-  OFFLINE: "The printer is switched off.",
-};
-
 /** The printer cam plus its status details. Polls status and swaps between offline card and live video on its own. */
 export function PrinterLive() {
   const { status, error, refresh } = usePrinterStatus();
@@ -42,13 +35,12 @@ export function PrinterLive() {
     cam = <CamVideo viewers={status.viewers} onDrop={refresh} onRatio={setRatio} />;
   } else if (status || error) {
     cam = (
-      <Offline icon={Printer} title="Not printing right now">
-        The camera goes live automatically when a print starts.{" "}
-        {status ? LAST_STATE[status.state] : "Status unavailable right now."}
+      <Offline icon={Printer} title="Not printing">
+        {status ? "The camera turns on when a print starts." : "Status unavailable."}
       </Offline>
     );
   } else {
-    cam = <Overlay>Checking the printer…</Overlay>;
+    cam = <Overlay>Checking…</Overlay>;
   }
 
   return (
@@ -367,7 +359,7 @@ function CamVideo({
 
       {phase === "unsupported" ? (
         <Offline icon={VideoOff} title="Can't play here">
-          This browser can&apos;t play the live feed. Try a recent Chrome, Firefox or Safari.
+          Try Chrome, Firefox or Safari.
         </Offline>
       ) : !ready ? (
         <Overlay>{phase === "reconnecting" ? "Reconnecting…" : "Connecting…"}</Overlay>
