@@ -19,6 +19,7 @@ export interface LivePlayerOptions {
   quality?: LiveQualityChoice;
   startQuality?: LiveQuality;
   muted?: boolean;
+  keepAwake?: boolean; // default true: Screen Wake Lock while playing
   onState?: (s: LiveState) => void; // on every change and once per second
 }
 export interface LivePlayer {
